@@ -8,7 +8,17 @@ Look up IP location, currency and network data with [IPFly](https://ipfly.world/
 
 [Quick example](#add-a-cancellable-country-lookup) · [Batch and bulk](#batch-and-bulk-lookups) · [API methods](#api) · [Errors](#error-handling)
 
-## Build the NuGet package
+## Install from NuGet
+
+Run the command in your C# project to install [IPFly](https://www.nuget.org/packages/IPFly) for .NET 6 or later.
+
+```bash
+dotnet add package IPFly
+```
+
+The [lookup example](#add-a-cancellable-country-lookup) uses the same `IPFly` namespace for both installation methods. Choose one method per project.
+
+### Build from source
 
 Run `dotnet pack IPFly.csproj -c Release -o ./artifacts` from a checkout to create the package. From another project, install it with `dotnet add package IPFly --source /absolute/path/to/artifacts`. The library targets .NET 6 and later.
 
@@ -18,7 +28,7 @@ Run `dotnet pack IPFly.csproj -c Release -o ./artifacts` from a checkout to crea
 curl -fsSL https://ipfly.world/libs/dotnet-sdk/IPFlyClient.cs -o IPFlyClient.cs
 ```
 
-Run the download command inside a C# project, then save the example as `Program.cs` with implicit usings enabled. To start from an empty folder, run `dotnet new console` first. The sample projects in this repository target .NET 8.
+To use the standalone source file, run the download command inside a C# project. Save the example as `Program.cs` with implicit usings enabled. To start from an empty folder, run `dotnet new console` first. The sample projects in this repository target .NET 8.
 
 [Create a key](https://ipfly.world/billing/) and set `IPFLY_TOKEN` in the server environment. Never put the key in a browser bundle, mobile app or committed file. The API uses a query parameter for authentication. Keep request URLs, callback arguments and raw exceptions out of logs.
 
