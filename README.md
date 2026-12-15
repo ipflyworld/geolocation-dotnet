@@ -8,7 +8,11 @@ Look up IP location, currency and network data with [IPFly](https://ipfly.world/
 
 [Quick example](#add-a-cancellable-country-lookup) · [Batch and bulk](#batch-and-bulk-lookups) · [API methods](#api) · [Errors](#error-handling)
 
-## Install
+## Build the NuGet package
+
+Run `dotnet pack IPFly.csproj -c Release -o ./artifacts` from a checkout to create the package. From another project, install it with `dotnet add package IPFly --source /absolute/path/to/artifacts`. The library targets .NET 6 and later.
+
+### Standalone download
 
 ```bash
 curl -fsSL https://ipfly.world/libs/dotnet-sdk/IPFlyClient.cs -o IPFlyClient.cs
@@ -107,7 +111,7 @@ Passed as the second constructor argument: `new IPFlyClient(token, new IPFlyClie
 | `Cache` | `CacheOptions` | see below | Response cache settings. |
 | `HttpClient` | `HttpClient?` | `null` | Supply your own (e.g. from `IHttpClientFactory`) — **recommended** in ASP.NET Core. If omitted, the SDK creates and owns one, disposed when the client is disposed. |
 | `Debug` | `bool` | `false` | Write internal lifecycle events to `Console.Error` in development only. |
-| `OnRequest` | `Action<string?, string>?` | `null` | Fired right before a request is sent: `(ip, url)`. |
+| `OnRequest` | `Action<string?, string>?` | `null` | Receives the IP and a URL with the token masked. |
 | `OnResponse` | `Action<string?, JsonElement, bool>?` | `null` | Fired after a successful lookup: `(ip, data, fromCache)`. |
 | `OnError` | `Action<string?, IPFlyException>?` | `null` | Fired when a lookup ultimately fails: `(ip, error)`. |
 | `OnCacheHit` | `Action<string?, JsonElement>?` | `null` | Fired when a cached response is served instead of a network call: `(ip, data)`. |

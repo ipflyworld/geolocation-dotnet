@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <PackageId>IPFly</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>IPFly</Authors>
+    <Title>IPFly IP Geolocation SDK for .NET</Title>
+    <Description>Async IP geolocation client for C# and ASP.NET Core. Look up IPv4 and IPv6 addresses with IPFly, cache results, and run concurrent batch requests with cancellation.</Description>
+    <PackageTags>ipfly;ip-geolocation;geoip;ip-lookup;ipv4;ipv6;asn;geolocation-api;saas</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://ipfly.world/sdk/dotnet</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ipflyworld/geolocation-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="IPFlyClient.cs" />
+    <None Update="PACKAGE.md" Pack="true" PackagePath="/" />
+    <None Update="LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

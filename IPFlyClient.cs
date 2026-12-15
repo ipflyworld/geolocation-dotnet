@@ -594,17 +594,22 @@ namespace IPFly
         private async Task<JsonElement> DoRequestAsync(string? ip, string? include, TimeSpan? timeoutOverride, CancellationToken ct)
         {
             var url = BuildUrl(ip, include);
-            Log($"request {url.Replace(_token, "***")}");
-            _opts.OnRequest?.Invoke(ip, url);
+            if (_opts.Debug || _opts.OnRequest != null)
+            {
+                var safeUrl = url.Replace("?token=" + Uri.EscapeDataString(_token), "?token=***");
+                Log($"request {safeUrl}");
+                _opts.OnRequest?.Invoke(ip, safeUrl);
+            }
 
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
             cts.CancelAfter(timeoutOverride ?? _opts.Timeout);
 
-            HttpResponseMessage response;
+            HttpStatusCode status;
             string raw;
             try
             {
-                response = await _http.GetAsync(url, cts.Token).ConfigureAwait(false);
+                using var response = await _http.GetAsync(url, cts.Token).ConfigureAwait(false);
+                status = response.StatusCode;
                 raw = await response.Content.ReadAsStringAsync(cts.Token).ConfigureAwait(false);
             }
             catch (OperationCanceledException ex) when (!ct.IsCancellationRequested)
@@ -624,10 +629,10 @@ namespace IPFly
             }
             catch (JsonException ex)
             {
-                throw new IPFlyException("IPFly: response was not valid JSON.", (int)response.StatusCode, "BAD_RESPONSE", raw, ex);
+                throw new IPFlyException("IPFly: response was not valid JSON.", (int)status, "BAD_RESPONSE", raw, ex);
             }
 
-            if (!response.IsSuccessStatusCode)
+            if ((int)status < 200 || (int)status >= 300)
             {
                 string? message = null;
                 string? code = null;
@@ -653,10 +658,10 @@ namespace IPFly
                     code = topCode.GetString();
                 }
 
-                message ??= $"IPFly request failed with status {(int)response.StatusCode}";
+                message ??= $"IPFly request failed with status {(int)status}";
                 code ??= "HTTP_ERROR";
 
-                throw new IPFlyException(message, (int)response.StatusCode, code, body);
+                throw new IPFlyException(message, (int)status, code, body);
             }
 
             return body;
